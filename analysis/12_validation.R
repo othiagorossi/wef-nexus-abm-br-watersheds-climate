@@ -121,12 +121,12 @@ p_solar <- ggplot(solar, aes(year)) +
                                  "Observed (ANEEL rural)" = "#333333"), name = NULL) +
   labs(x = NULL, y = "Cumulative rural solar adopters",
        title = "Simulated solar-pump diffusion vs observed rural PV adoption",
-       subtitle = "Validation target is ANEEL rural-class installations, not all distributed generation (cf. Fig. 2B)") +
+       subtitle = "Validation target is ANEEL rural-class installations, not all distributed generation") +
   theme_minimal(base_size = 11) +
   theme(legend.position = "bottom",
         panel.border = element_rect(colour = "grey80", fill = NA),
         plot.subtitle = element_text(size = 8.5))
 save_plot(p_solar, "12_validation_solar.pdf", width = 20, height = 11)
-save_plot(p_solar, "12_validation_solar.png", width = 20, height = 11, dpi = 300)
+save_plot(p_solar, "12_validation_solar.png", width = 20, height = 11)
 
 message("\n[done] 12_validation.R")

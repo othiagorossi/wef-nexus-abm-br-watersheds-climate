@@ -13,7 +13,9 @@ m <- read.csv(in_csv, stringsAsFactors = FALSE, check.names = FALSE)
 cat("\n[morris] responses available:\n"); print(unique(m$response))
 
 keep        <- c("WF index", "food pillar")
-resp_labels <- c("WF index" = "Water\u2013Food composite", "food pillar" = "Food pillar")
+
+resp_labels <- c("WF index"    = "(a) Water\u2013Food composite",
+                 "food pillar" = "(b) Food pillar")
 
 df <- m %>%
   filter(response %in% keep) %>%
@@ -27,6 +29,21 @@ stopifnot(nrow(df) > 0)
 
 gov_cols  <- c("Fragmented" = "#E45756", "Integrated" = "#4C78A8")
 gov_shape <- c("Fragmented" = 16,        "Integrated" = 17)
+
+food_lab <- resp_labels[["food pillar"]]   # "(b) Food pillar"
+
+label_df <- df %>%
+  filter(!(response == food_lab & governance == "Integrated"))
+
+ann <- data.frame(
+  response = factor(food_lab, levels = unname(resp_labels)),
+  mu_star  = 0.15, sigma = 0.06,
+  label    = "Integrated: all parameters\ncollapse toward 0"
+)
+seg <- data.frame(
+  response = factor(food_lab, levels = unname(resp_labels)),
+  x = 0.145, y = 0.052, xend = 0.025, yend = 0.020
+)
 
 cat("\n== Top μ* by panel and regime (expect: WF -> efficiency-gain / rebound-share;",
     "\n   food pillar -> stress-threshold, collapsing 0.396 frag -> 0.052 integ) ==\n")
@@ -42,9 +59,18 @@ p <- ggplot(df, aes(mu_star, sigma, colour = governance, shape = governance)) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed",
               colour = "grey60", linewidth = 0.4) +
   geom_point(size = 2.4) +
-  ggrepel::geom_text_repel(aes(label = parameter), size = 2.7,
+  
+  ggrepel::geom_text_repel(data = label_df, aes(label = parameter), size = 2.7,
                            max.overlaps = Inf, min.segment.length = 0,
                            seed = 1, show.legend = FALSE) +
+  
+  geom_curve(data = seg, aes(x = x, y = y, xend = xend, yend = yend),
+             inherit.aes = FALSE, curvature = 0.2, linewidth = 0.3,
+             colour = "#4C78A8",
+             arrow = arrow(length = grid::unit(1.6, "mm"), type = "closed")) +
+  geom_text(data = ann, aes(mu_star, sigma, label = label),
+            inherit.aes = FALSE, hjust = 0, vjust = 0.5, size = 2.7,
+            fontface = "italic", colour = "#4C78A8") +
   facet_wrap(~ response, scales = "free") +
   scale_colour_manual(values = gov_cols,  name = "Governance") +
   scale_shape_manual(values  = gov_shape, name = "Governance") +

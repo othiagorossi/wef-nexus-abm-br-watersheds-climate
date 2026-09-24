@@ -56,6 +56,17 @@ mun_data <- mun_shp |>
   mutate(total_capacity_kw = replace_na(total_capacity_kw, 0),
          vol_outorgado     = replace_na(vol_outorgado, 0))
 
+sci_10 <- function(x) {
+  out <- vector("expression", length(x))
+  for (i in seq_along(x)) {
+    v <- x[i]
+    if (is.na(v) || !is.finite(v) || v <= 0) { out[[i]] <- bquote(.(v)); next }
+    e <- floor(log10(v)); m <- v / 10^e
+    out[[i]] <- bquote(.(sprintf("%.1f", m)) %*% 10^.(e))
+  }
+  out
+}
+
 p_map <- ggplot() +
   geom_sf(data = mun_data, aes(fill = total_capacity_kw),
           color = "white", linewidth = 0.2) +
@@ -64,9 +75,11 @@ p_map <- ggplot() +
     data = filter(mun_data, vol_outorgado > 0),
     aes(size = vol_outorgado), color = "#e74c3c", alpha = 0.7) +
   scale_fill_viridis_c(option = "mako", direction = -1,
-                       name = "Municipal Solar\nCapacity (kW)") +
+                       name = "Municipal Solar\nCapacity (kW)",
+                       labels = scales::label_comma()) +           # thousands comma
   scale_size_continuous(name = "Granted Volume\n(Irrigation - m³/year)",
-                        range = c(2, 8)) +
+                        range = c(2, 8),
+                        labels = sci_10) +                          # a × 10^b
   theme_void(base_size = 12) +
   labs(title = "Water-Energy Nexus Topology: UGRHI 6",
        subtitle = "Intersection of solar infrastructure and agricultural water demand") +
@@ -76,4 +89,4 @@ p_map <- ggplot() +
                                      margin = margin(b = 10)))
 
 save_fig(p_map, "05_map_ugrhi6.pdf", width = 20, height = 14)
-message("[ok] Mapa espacial gerado (05_map_ugrhi6.pdf).")
+save_fig(p_map, "05_map_ugrhi6.png", width = 20, height = 14)

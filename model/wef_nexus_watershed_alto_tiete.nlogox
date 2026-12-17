@@ -440,27 +440,12 @@ to-report mean-or-zero [ lst ]
   ifelse empty? lst [ report 0 ] [ report mean lst ]
 end]]></code>
   <widgets>
-    <view x="368" wrappingAllowedX="true" y="10" frameRate="30.0" minPycor="-16" height="434" showTickCounter="true" patchSize="13.0" fontSize="10" wrappingAllowedY="true" width="434" tickCounterLabel="ticks" maxPycor="16" updateMode="0" maxPxcor="16" minPxcor="-16"></view>
-    <chooser x="110" y="60" height="60" variable="climate-scenario" current="2" width="250" display="climate-scenario">
-      <choice type="string" value="historical"></choice>
-      <choice type="string" value="ssp245"></choice>
-      <choice type="string" value="ssp585"></choice>
-    </chooser>
-    <button x="305" y="15" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="55" display="Go">go</button>
-    <button x="230" y="15" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="70" display="Go Once">go</button>
-    <chooser x="110" y="125" height="60" variable="governance-mode" current="3" width="250" display="governance-mode">
-      <choice type="string" value="fragmented"></choice>
-      <choice type="string" value="calibrated-cut"></choice>
-      <choice type="string" value="solar-gating"></choice>
-      <choice type="string" value="integrated"></choice>
-    </chooser>
-    <slider x="110" step="10" y="190" max="500" width="250" display="hectares-per-farmer" height="50" min="10" direction="Horizontal" default="100.0" variable="hectares-per-farmer"></slider>
+    <view x="113" wrappingAllowedX="true" y="10" frameRate="30.0" minPycor="-16" height="689" showTickCounter="true" patchSize="20.76" fontSize="10" wrappingAllowedY="true" width="689" tickCounterLabel="ticks" maxPycor="16" updateMode="0" maxPxcor="16" minPxcor="-16"></view>
     <monitor x="810" precision="3" y="10" height="60" fontSize="11" width="100" display="WEF Index">basin-wef-index</monitor>
     <monitor x="810" precision="3" y="75" height="60" fontSize="11" width="100" display="Water Index">basin-water-index</monitor>
     <monitor x="810" precision="3" y="140" height="60" fontSize="11" width="100" display="Energy Index">basin-energy-index</monitor>
     <monitor x="810" precision="3" y="205" height="60" fontSize="11" width="100" display="Food Index">basin-food-index</monitor>
     <monitor x="810" precision="3" y="270" height="60" fontSize="11" width="100" display="Current Year">current-year</monitor>
-    <button x="110" y="15" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="115" display="Setup">setup</button>
     <plot x="925" autoPlotX="false" yMax="100.0" autoPlotY="false" y="10" xMin="0.0" height="125" legend="false" xMax="80.0" yMin="0.0" width="590" display="Land use vs observed">
       <setup></setup>
       <update></update>
@@ -517,9 +502,24 @@ end]]></code>
         <update>plot basin-energy-index</update>
       </pen>
     </plot>
-    <slider x="110" step="0.05" y="245" max="0.5" width="250" display="efficiency-gain" height="50" min="0" direction="Horizontal" default="0.0" variable="efficiency-gain"></slider>
-    <slider x="110" step="0.05" y="300" max="1.0" width="250" display="initial-utilisation" height="50" min="0.3" direction="Horizontal" default="0.7" variable="initial-utilisation"></slider>
-    <slider x="110" step="0.1" y="355" max="1.0" width="250" display="rebound-share" height="50" min="0" direction="Horizontal" default="0.0" variable="rebound-share"></slider>
+    <button x="1520" y="10" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="115" display="Setup">setup</button>
+    <slider x="1520" step="0.1" y="350" max="1.0" width="250" display="rebound-share" height="50" min="0" direction="Horizontal" default="0.0" variable="rebound-share"></slider>
+    <slider x="1520" step="0.05" y="295" max="1.0" width="250" display="initial-utilisation" height="50" min="0.3" direction="Horizontal" default="0.7" variable="initial-utilisation"></slider>
+    <slider x="1520" step="0.05" y="240" max="0.5" width="250" display="efficiency-gain" height="50" min="0" direction="Horizontal" default="0.0" variable="efficiency-gain"></slider>
+    <slider x="1520" step="10" y="185" max="500" width="250" display="hectares-per-farmer" height="50" min="10" direction="Horizontal" default="100.0" variable="hectares-per-farmer"></slider>
+    <chooser x="1520" y="120" height="60" variable="governance-mode" current="3" width="250" display="governance-mode">
+      <choice type="string" value="fragmented"></choice>
+      <choice type="string" value="calibrated-cut"></choice>
+      <choice type="string" value="solar-gating"></choice>
+      <choice type="string" value="integrated"></choice>
+    </chooser>
+    <chooser x="1520" y="55" height="60" variable="climate-scenario" current="2" width="250" display="climate-scenario">
+      <choice type="string" value="historical"></choice>
+      <choice type="string" value="ssp245"></choice>
+      <choice type="string" value="ssp585"></choice>
+    </chooser>
+    <button x="1715" y="10" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="55" display="Go">go</button>
+    <button x="1640" y="10" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="70" display="Go Once">go</button>
   </widgets>
   <info>## WHAT IS IT?
 
